@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Mini Blog</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="max-w-2xl mx-auto p-6">
+    <h1 class="text-2xl font-bold mb-4">Mini Blog</h1>
+    <a
+      href="{% url 'create_post' %}"
+      class="bg-blue-500 text-white px-4 py-2 rounded"
+      >New Post</a
+    >
+
+    <div class="mt-6 space-y-4">
+      {% for post in posts %}
+      <div class="p-4 border rounded shadow">
+        <h2 class="text-xl font-semibold">{{ post.title }}</h2>
+        <p class="mt-2">{{ post.body }}</p>
+        <p class="text-sm text-gray-500 mt-1">Posted: {{ post.created_at }}</p>
+      </div>
+      {% empty %}
+      <p>No posts yet.</p>
+      {% endfor %}
+    </div>
+  </body>
+</html>
